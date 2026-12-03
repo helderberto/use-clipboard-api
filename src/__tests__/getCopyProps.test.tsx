@@ -57,9 +57,7 @@ describe('getCopyProps', () => {
     await click('Copy');
 
     expect(writeText).toHaveBeenCalledWith('hello');
-    expect(
-      screen.getByRole('button', { name: 'Copy' }).hasAttribute('data-copied'),
-    ).toBe(true);
+    expect(screen.getByRole('button', { name: 'Copy' }).hasAttribute('data-copied')).toBe(true);
   });
 
   it('marks only the button whose text was copied', async () => {
@@ -68,29 +66,17 @@ describe('getCopyProps', () => {
     await click('First');
     await click('Second');
 
-    expect(
-      screen.getByRole('button', { name: 'First' }).hasAttribute('data-copied'),
-    ).toBe(false);
-    expect(
-      screen
-        .getByRole('button', { name: 'Second' })
-        .hasAttribute('data-copied'),
-    ).toBe(true);
+    expect(screen.getByRole('button', { name: 'First' }).hasAttribute('data-copied')).toBe(false);
+    expect(screen.getByRole('button', { name: 'Second' }).hasAttribute('data-copied')).toBe(true);
   });
 
   it('marks a record by its text/plain entry', async () => {
-    render(
-      <CopyButtons
-        items={{ Rich: { 'text/html': '<b>hi</b>', 'text/plain': 'hi' } }}
-      />,
-    );
+    render(<CopyButtons items={{ Rich: { 'text/html': '<b>hi</b>', 'text/plain': 'hi' } }} />);
 
     await click('Rich');
 
     expect(write).toHaveBeenCalled();
-    expect(
-      screen.getByRole('button', { name: 'Rich' }).hasAttribute('data-copied'),
-    ).toBe(true);
+    expect(screen.getByRole('button', { name: 'Rich' }).hasAttribute('data-copied')).toBe(true);
   });
 
   it('never marks a record without a string text/plain entry', async () => {
@@ -99,9 +85,7 @@ describe('getCopyProps', () => {
     await click('Html');
 
     expect(write).toHaveBeenCalled();
-    expect(
-      screen.getByRole('button', { name: 'Html' }).hasAttribute('data-copied'),
-    ).toBe(false);
+    expect(screen.getByRole('button', { name: 'Html' }).hasAttribute('data-copied')).toBe(false);
   });
 
   it('does not submit a surrounding form', async () => {

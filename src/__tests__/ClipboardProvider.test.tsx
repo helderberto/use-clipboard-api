@@ -29,10 +29,7 @@ function Probe() {
   );
 }
 
-function renderProvider(
-  children: ReactNode,
-  props: Omit<ClipboardProviderProps, 'children'> = {},
-) {
+function renderProvider(children: ReactNode, props: Omit<ClipboardProviderProps, 'children'> = {}) {
   render(<ClipboardProvider {...props}>{children}</ClipboardProvider>);
   const click = (element: Element) =>
     act(async () => {
@@ -147,8 +144,7 @@ describe('ClipboardProvider', () => {
           // Simulates markup React does not render, like CMS HTML.
           // eslint-disable-next-line @eslint-react/dom-no-dangerously-set-innerhtml
           dangerouslySetInnerHTML={{
-            __html:
-              '<pre id="raw">raw code</pre><button data-copy-target="#raw">Copy</button>',
+            __html: '<pre id="raw">raw code</pre><button data-copy-target="#raw">Copy</button>',
           }}
         />
       </>,
@@ -194,9 +190,7 @@ describe('ClipboardProvider', () => {
     await click(screen.getByRole('button'));
 
     expect(writeText).not.toHaveBeenCalled();
-    expect(screen.getByRole('status').textContent).toBe(
-      'none|Copy target not found: #missing',
-    );
+    expect(screen.getByRole('status').textContent).toBe('none|Copy target not found: #missing');
   });
 
   it('sets an error when the target selector is empty', async () => {
@@ -210,9 +204,7 @@ describe('ClipboardProvider', () => {
     await click(screen.getByRole('button'));
 
     expect(writeText).not.toHaveBeenCalled();
-    expect(screen.getByRole('status').textContent).toBe(
-      'none|Copy target not found: ',
-    );
+    expect(screen.getByRole('status').textContent).toBe('none|Copy target not found: ');
   });
 
   it('keeps the error when the target selector is invalid', async () => {

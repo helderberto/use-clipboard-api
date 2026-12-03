@@ -16,12 +16,9 @@ beforeAll(async () => {
 afterAll(() => rm(outDir, { recursive: true, force: true }));
 
 describe('build', () => {
-  it.each(['index.mjs', 'index.js'])(
-    'marks %s as a client module',
-    async (file) => {
-      const code = await readFile(join(outDir, file), 'utf8');
+  it.each(['index.mjs', 'index.js'])('marks %s as a client module', async (file) => {
+    const code = await readFile(join(outDir, file), 'utf8');
 
-      expect(code.startsWith("'use client';")).toBe(true);
-    },
-  );
+    expect(code.startsWith("'use client';")).toBe(true);
+  });
 });
