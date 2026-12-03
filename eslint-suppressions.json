@@ -1,0 +1,25 @@
+{
+  "src/ClipboardProvider.tsx": {
+    "curly": {
+      "count": 3
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/__tests__/ClipboardProvider.test.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/__tests__/useClipboardApi.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/useClipboardApi.ts": {
+    "curly": {
+      "count": 1
+    }
+  }
+}
