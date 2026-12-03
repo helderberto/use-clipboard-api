@@ -36,8 +36,7 @@ You can delete your branch after the pull request is merged.
 
 ## Git hooks
 
-- **pre-commit** runs ESLint and Prettier on staged files.
-- **commit-msg** checks the message format with commitlint.
+[lefthook](https://lefthook.dev) runs **pre-commit**: Prettier formats staged files and ESLint lints staged TypeScript.
 
 ## Releases
 
