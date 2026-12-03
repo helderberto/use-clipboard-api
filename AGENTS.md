@@ -26,8 +26,8 @@ React hook and provider for copying with the Clipboard API: `useClipboardApi`, `
 
 ## Lint
 
-- ESLint 10 flat config in `eslint.config.mjs`
-- `typescript-eslint`, `@eslint-react/eslint-plugin`, `eslint-plugin-react-hooks` on `src`
+- ESLint 10 flat config in `eslint.config.mjs`, extending `@helderberto/eslint-config/react-library`. `.mjs` because the package is `"type": "commonjs"`
+- Existing violations live in `eslint-suppressions.json`. Fix them, then run `npm run lint -- --prune-suppressions`
 - `@vitest/eslint-plugin` recommended on `src/__tests__`
 - `eslint-plugin-react` is out: no ESLint 10 support
 
