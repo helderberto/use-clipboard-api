@@ -1,16 +1,1 @@
-{
-  "compilerOptions": {
-    "lib": ["es2020", "dom"],
-    "target": "es2020",
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "jsx": "react-jsx",
-    "noEmit": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "types": ["vitest/globals"],
-    "strict": true
-  },
-  "include": ["./src/**/*"],
-  "exclude": ["node_modules", "dist"]
-}
+{ "extends": "@helderberto/tsconfig/react-library", "include": ["src", "*.ts"] }
