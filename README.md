@@ -288,7 +288,7 @@ Open an [issue](https://github.com/helderberto/use-clipboard-api/issues).
 
 ## License
 
-[MIT License](LICENSE) © [helderberto](https://helderberto.com)
+[MIT License](./LICENSE) © [Helder Berto](https://github.com/helderberto)
 
 <!-- prettier-ignore-start -->
 [version-badge]: https://img.shields.io/npm/v/use-clipboard-api.svg?style=flat-square
