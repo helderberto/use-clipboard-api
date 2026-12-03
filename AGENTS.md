@@ -15,7 +15,8 @@ React hook and provider for copying with the Clipboard API: `useClipboardApi`, `
 
 - TDD: failing test first, even for bug fixes
 - Vitest + `@testing-library/react`, jsdom environment. `renderHook` for hooks, `render` + `userEvent` for components
-- `build.test.ts` runs tsup in the node environment (`// @vitest-environment node`)
+- Vitest config extends `@helderberto/vitest-config/react-library` (globals, jsdom, jest-dom, mock and stub resets)
+- `build.test.ts` runs the tsup CLI in a child process. The shared jsdom setup breaks the node environment
 - Stub browser globals with `vi.stubGlobal`. Restore with `vi.unstubAllGlobals()` in `afterEach`
 - Coverage stays at 100%. Vitest thresholds enforce it
 - Named exports only. No `export *`, no `export default`
