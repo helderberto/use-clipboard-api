@@ -1,17 +1,6 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
-import type {
-  ClipboardData,
-  ClipboardProviderProps,
-  UseClipboardApiResult,
-} from './types';
+import type { ClipboardData, ClipboardProviderProps, UseClipboardApiResult } from './types';
 import { readElement } from './readElement';
 import { toError, useClipboardApi } from './useClipboardApi';
 
@@ -28,16 +17,10 @@ function readData(element: Element): ClipboardData {
   const target = selector && document.querySelector(selector);
   if (!target) throw new Error(`Copy target not found: ${selector}`);
 
-  return readElement(
-    target,
-    element.getAttribute('data-copy-format') === 'html',
-  );
+  return readElement(target, element.getAttribute('data-copy-format') === 'html');
 }
 
-export function ClipboardProvider({
-  children,
-  timeout,
-}: ClipboardProviderProps) {
+export function ClipboardProvider({ children, timeout }: ClipboardProviderProps) {
   const clipboard = useClipboardApi({ timeout });
   const { copiedValue, copy } = clipboard;
   const [targetError, setTargetError] = useState<Error | null>(null);
@@ -51,10 +34,7 @@ export function ClipboardProvider({
   const handleClick = async (event: MouseEvent<HTMLDivElement>) => {
     // Click targets are always elements.
     const element = (event.target as Element).closest(COPY_SELECTOR);
-    if (
-      !element ||
-      element.closest(PROVIDER_SELECTOR) !== event.currentTarget
-    ) {
+    if (!element || element.closest(PROVIDER_SELECTOR) !== event.currentTarget) {
       return;
     }
 
@@ -82,11 +62,7 @@ export function ClipboardProvider({
 
   return (
     <ClipboardContext.Provider value={value}>
-      <div
-        data-clipboard-provider=""
-        style={{ display: 'contents' }}
-        onClick={handleClick}
-      >
+      <div data-clipboard-provider="" style={{ display: 'contents' }} onClick={handleClick}>
         {children}
       </div>
     </ClipboardContext.Provider>
@@ -96,9 +72,7 @@ export function ClipboardProvider({
 export function useClipboardContext(): UseClipboardApiResult {
   const context = useContext(ClipboardContext);
   if (!context) {
-    throw new Error(
-      'useClipboardContext must be used within a ClipboardProvider.',
-    );
+    throw new Error('useClipboardContext must be used within a ClipboardProvider.');
   }
   return context;
 }

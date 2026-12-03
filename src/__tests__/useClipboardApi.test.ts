@@ -60,10 +60,7 @@ describe('useClipboardApi', () => {
   });
 
   it('keeps the original error when copying fails', async () => {
-    const notAllowed = new DOMException(
-      'Document is not focused.',
-      'NotAllowedError',
-    );
+    const notAllowed = new DOMException('Document is not focused.', 'NotAllowedError');
     writeText.mockRejectedValueOnce(notAllowed);
     const { result } = renderHook(() => useClipboardApi());
 
@@ -214,9 +211,7 @@ describe('useClipboardApi', () => {
 
   it('clears the pending timeout on unmount', async () => {
     vi.useFakeTimers();
-    const { result, unmount } = renderHook(() =>
-      useClipboardApi({ timeout: 1000 }),
-    );
+    const { result, unmount } = renderHook(() => useClipboardApi({ timeout: 1000 }));
 
     await act(async () => {
       await result.current.copy('Hello');
@@ -230,9 +225,7 @@ describe('useClipboardApi', () => {
     vi.useFakeTimers();
     const pending = deferred();
     writeText.mockReturnValueOnce(pending.promise);
-    const { result, unmount } = renderHook(() =>
-      useClipboardApi({ timeout: 1000 }),
-    );
+    const { result, unmount } = renderHook(() => useClipboardApi({ timeout: 1000 }));
 
     const copied = result.current.copy('Hello');
     unmount();
@@ -303,9 +296,7 @@ describe('useClipboardApi', () => {
         await result.current.copy({ 'text/html': html });
       });
 
-      expect(write).toHaveBeenCalledWith([
-        new FakeClipboardItem({ 'text/html': html }),
-      ]);
+      expect(write).toHaveBeenCalledWith([new FakeClipboardItem({ 'text/html': html })]);
     });
 
     it('sets copiedValue to null without a string text/plain entry', async () => {
@@ -352,9 +343,7 @@ describe('useClipboardApi', () => {
       expect(success).toBe(false);
       expect(writeText).not.toHaveBeenCalled();
       expect(result.current.copiedValue).toBeNull();
-      expect(result.current.error).toEqual(
-        new Error('Rich clipboard not supported.'),
-      );
+      expect(result.current.error).toEqual(new Error('Rich clipboard not supported.'));
     });
   });
 

@@ -23,10 +23,7 @@ export default defineConfig([
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    extends: [
-      eslintReact.configs['recommended-typescript'],
-      reactHooks.configs.flat.recommended,
-    ],
+    extends: [eslintReact.configs['recommended-typescript'], reactHooks.configs.flat.recommended],
     settings: {
       'react-x': { version: '18.0.0' },
     },

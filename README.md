@@ -38,11 +38,7 @@ function CopyButton({ text }: { text: string }) {
 
   if (!isSupported) return null;
 
-  return (
-    <button onClick={() => copy(text)}>
-      {copiedValue ? 'Copied!' : 'Copy'}
-    </button>
-  );
+  return <button onClick={() => copy(text)}>{copiedValue ? 'Copied!' : 'Copy'}</button>;
 }
 ```
 
@@ -83,9 +79,7 @@ const codeRef = useRef<HTMLPreElement>(null);
 <>
   <pre ref={codeRef}>npm i use-clipboard-api</pre>
   <button onClick={() => copyFrom(codeRef)}>Copy</button>
-  <button onClick={() => copyFrom(codeRef, { format: 'html' })}>
-    Copy as rich text
-  </button>
+  <button onClick={() => copyFrom(codeRef, { format: 'html' })}>Copy as rich text</button>
 </>;
 ```
 
@@ -214,9 +208,7 @@ function CopyField() {
   return (
     <div>
       <input value={value} onChange={(e) => setValue(e.target.value)} />
-      <button onClick={() => copy(value)}>
-        {copiedValue ? 'Copied!' : 'Copy'}
-      </button>
+      <button onClick={() => copy(value)}>{copiedValue ? 'Copied!' : 'Copy'}</button>
     </div>
   );
 }
@@ -243,9 +235,7 @@ function ShareLink({ url }: { url: string }) {
   return (
     <>
       <button onClick={handleClick}>Copy link</button>
-      {error?.name === 'NotAllowedError' && (
-        <p>Allow clipboard access and try again.</p>
-      )}
+      {error?.name === 'NotAllowedError' && <p>Allow clipboard access and try again.</p>}
     </>
   );
 }
@@ -266,11 +256,7 @@ function CopyMarkdown({ markdown }: { markdown: string }) {
   const { copy } = useClipboardApi();
 
   return (
-    <button
-      onClick={() =>
-        copy({ 'text/html': marked.parse(markdown), 'text/plain': markdown })
-      }
-    >
+    <button onClick={() => copy({ 'text/html': marked.parse(markdown), 'text/plain': markdown })}>
       Copy
     </button>
   );

@@ -29,10 +29,7 @@ describe('Copy', () => {
     it('renders a button that does not submit forms', () => {
       render(<Copy data="hello">Copy</Copy>);
 
-      expect(screen.getByRole('button', { name: 'Copy' })).toHaveProperty(
-        'type',
-        'button',
-      );
+      expect(screen.getByRole('button', { name: 'Copy' })).toHaveProperty('type', 'button');
     });
 
     it('passes button props through', () => {
@@ -42,9 +39,7 @@ describe('Copy', () => {
         </Copy>,
       );
 
-      expect(
-        screen.getByRole('button', { name: 'Copy command' }).className,
-      ).toBe('copy');
+      expect(screen.getByRole('button', { name: 'Copy command' }).className).toBe('copy');
     });
   });
 
@@ -60,11 +55,7 @@ describe('Copy', () => {
     });
 
     it('renders children from the copied state', async () => {
-      render(
-        <Copy data="hello">
-          {({ copied }) => (copied ? 'Copied!' : 'Copy')}
-        </Copy>,
-      );
+      render(<Copy data="hello">{({ copied }) => (copied ? 'Copied!' : 'Copy')}</Copy>);
 
       await click(screen.getByRole('button', { name: 'Copy' }));
 

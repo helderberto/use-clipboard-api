@@ -1,10 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type {
   ClipboardData,
   CopiedValue,
@@ -16,33 +10,24 @@ import type {
 } from './types';
 import { readElement } from './readElement';
 
-const isClipboardSupported = () =>
-  typeof navigator !== 'undefined' && !!navigator.clipboard;
+const isClipboardSupported = () => typeof navigator !== 'undefined' && !!navigator.clipboard;
 
 const subscribe = () => () => {};
 
 const isError = (err: unknown): err is Error =>
-  err instanceof Error ||
-  (typeof DOMException !== 'undefined' && err instanceof DOMException);
+  err instanceof Error || (typeof DOMException !== 'undefined' && err instanceof DOMException);
 
-export const toError = (err: unknown) =>
-  isError(err) ? err : new Error(String(err));
+export const toError = (err: unknown) => (isError(err) ? err : new Error(String(err)));
 
 const toPlainText = (data: ClipboardData) => {
   const text = typeof data === 'string' ? data : data['text/plain'];
   return typeof text === 'string' ? text : null;
 };
 
-export function useClipboardApi({
-  timeout,
-}: UseClipboardApiOptions = {}): UseClipboardApiResult {
+export function useClipboardApi({ timeout }: UseClipboardApiOptions = {}): UseClipboardApiResult {
   const [copiedValue, setCopiedValue] = useState<CopiedValue>(null);
   const [error, setError] = useState<Error | null>(null);
-  const isSupported = useSyncExternalStore(
-    subscribe,
-    isClipboardSupported,
-    () => false,
-  );
+  const isSupported = useSyncExternalStore(subscribe, isClipboardSupported, () => false);
   const isMountedRef = useRef(false);
   const latestCopyRef = useRef(0);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -58,8 +43,7 @@ export function useClipboardApi({
   const write = useCallback(
     async (read: () => ClipboardData) => {
       const copyId = ++latestCopyRef.current;
-      const isLatest = () =>
-        isMountedRef.current && copyId === latestCopyRef.current;
+      const isLatest = () => isMountedRef.current && copyId === latestCopyRef.current;
       clearTimeout(timerRef.current);
 
       try {
