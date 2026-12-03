@@ -35,7 +35,8 @@ React hook and provider for copying with the Clipboard API: `useClipboardApi`, `
 
 - Exact pins only. `.npmrc` sets `save-exact` and `save-prefix=""`. Never hand-write `^` or `~`
 - Run `npm audit fix` after bumps
-- Blocked: TypeScript 7 (typescript-eslint needs <6.1). tsdown (npm 10 arborist crash). `conventional-changelog-conventionalcommits` 10 (needs writer 9, semantic-release ships 8)
+- Blocked: TypeScript 7 (typescript-eslint needs <6.1). `conventional-changelog-conventionalcommits` 10 (needs writer 9, semantic-release ships 8)
+- tsdown installs on npm 11. Moving the build off tsup is a separate change, since output names change
 - Node and npm come from `.tool-versions` (Node 26, npm 11), locally and in CI. `engines` is the consumer floor
 
 ## Verify
