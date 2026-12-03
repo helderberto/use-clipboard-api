@@ -32,7 +32,8 @@
   },
   "scripts": {
     "lint": "eslint . --max-warnings=0",
-    "format": "prettier --write \"**/*.+(js|ts|tsx|json)\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "vitest run",
     "test:ci": "vitest run --coverage",
     "test:watch": "vitest",
@@ -68,6 +69,7 @@
     "@commitlint/config-conventional": "21.2.4",
     "@eslint-react/eslint-plugin": "5.28.2",
     "@eslint/js": "10.0.1",
+    "@helderberto/prettier-config": "0.1.0",
     "@semantic-release/changelog": "6.0.3",
     "@semantic-release/git": "10.0.1",
     "@swc/core": "1.16.18",
@@ -203,5 +205,6 @@
         }
       ]
     ]
-  }
+  },
+  "prettier": "@helderberto/prettier-config"
 }
