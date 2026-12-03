@@ -2,7 +2,7 @@
 
 ## Setup
 
-You need Node 22.12 or later.
+You need the Node version in `.tool-versions` (Node 26, with npm 11).
 
 ```bash
 git clone https://github.com/helderberto/use-clipboard-api.git
