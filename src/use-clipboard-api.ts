@@ -8,7 +8,7 @@ import type {
   UseClipboardApiOptions,
   UseClipboardApiResult,
 } from './types';
-import { readElement } from './readElement';
+import { readElement } from './read-element';
 
 const isClipboardSupported = () => typeof navigator !== 'undefined' && !!navigator.clipboard;
 

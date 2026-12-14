@@ -1,5 +1,5 @@
-export type { ClipboardProviderProps } from './ClipboardProvider';
-export type { CopyComponentProps, CopyState } from './Copy';
+export type { ClipboardProviderProps } from './clipboard-provider';
+export type { CopyComponentProps, CopyState } from './copy';
 export type {
   ClipboardData,
   ClipboardEntry,
@@ -11,4 +11,4 @@ export type {
   GetCopyProps,
   UseClipboardApiOptions,
   UseClipboardApiResult,
-} from './useClipboardApi';
+} from './use-clipboard-api';

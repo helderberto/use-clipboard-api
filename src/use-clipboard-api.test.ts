@@ -1,7 +1,7 @@
 import { act, render, renderHook } from '@testing-library/react';
 import { createElement, createRef, Fragment, StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
-import { useClipboardApi } from '..';
+import { useClipboardApi } from './index';
 
 const writeText = vi.fn<(text: string) => Promise<void>>();
 const write = vi.fn<(items: ClipboardItem[]) => Promise<void>>();

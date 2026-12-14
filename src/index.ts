@@ -1,6 +1,6 @@
-export { useClipboardApi } from './useClipboardApi';
-export { ClipboardProvider, useClipboardContext } from './ClipboardProvider';
-export { Copy } from './Copy';
+export { useClipboardApi } from './use-clipboard-api';
+export { ClipboardProvider, useClipboardContext } from './clipboard-provider';
+export { Copy } from './copy';
 export type {
   ClipboardData,
   ClipboardEntry,

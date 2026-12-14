@@ -5,7 +5,7 @@ React hooks, provider and component for copying with the Clipboard API. Public A
 ## Layout
 
 - Types: `src/types/<name>.ts`, re-exported from `src/types/index.ts`
-- Tests: `src/__tests__/<name>.test.{ts,tsx}`
+- Tests: `src/<name>.test.{ts,tsx}`, next to the file they test
 - React 18 is the floor. No React 19 only APIs (`use`, `<Context value>`)
 - Build: tsup to `dist/` (ESM `.mjs`, CJS `.js`, `.d.mts` + `.d.ts`)
 
