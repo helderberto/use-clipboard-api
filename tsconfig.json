@@ -1,1 +1,9 @@
-{ "extends": "@helderberto/tsconfig/react-library", "include": ["src", "*.ts"] }
+{
+  "extends": "@helderberto/tsconfig/react-library",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src", "*.ts"]
+}
