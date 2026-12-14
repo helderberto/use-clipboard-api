@@ -98,7 +98,9 @@ describe('Copy', () => {
       const onClick = vi.fn();
       render(
         <Copy data="hello" asChild>
-          <button onClick={onClick}>Copy</button>
+          <button type="button" onClick={onClick}>
+            Copy
+          </button>
         </Copy>,
       );
 
@@ -111,7 +113,9 @@ describe('Copy', () => {
     it('keeps child props over Copy props', () => {
       render(
         <Copy data="hello" className="outer" title="Copy" asChild>
-          <button className="inner">Copy</button>
+          <button type="button" className="inner">
+            Copy
+          </button>
         </Copy>,
       );
       const button = screen.getByRole('button');

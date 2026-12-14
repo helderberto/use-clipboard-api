@@ -11,9 +11,15 @@ class FakeClipboardItem {
   constructor(readonly items: Record<string, unknown>) {}
 }
 
-function CopyButtons({ items }: { items: Record<string, ClipboardData> }) {
+interface CopyButtonsProps {
+  items: Record<string, ClipboardData>;
+}
+
+function CopyButtons({ items }: CopyButtonsProps) {
   const { getCopyProps } = useClipboardApi();
   return Object.entries(items).map(([label, data]) => (
+    // getCopyProps sets type, which the rule cannot see through the spread.
+    // eslint-disable-next-line @eslint-react/dom-no-missing-button-type
     <button key={label} {...getCopyProps(data)}>
       {label}
     </button>
