@@ -17,13 +17,14 @@ interface CopyButtonsProps {
 
 function CopyButtons({ items }: CopyButtonsProps) {
   const { getCopyProps } = useClipboardApi();
-  return Object.entries(items).map(([label, data]) => (
-    // getCopyProps sets type, which the rule cannot see through the spread.
-    // eslint-disable-next-line @eslint-react/dom-no-missing-button-type
-    <button key={label} {...getCopyProps(data)}>
-      {label}
-    </button>
-  ));
+  return Object.entries(items).map(([label, data]) => {
+    const { type, ...props } = getCopyProps(data);
+    return (
+      <button key={label} type={type} {...props}>
+        {label}
+      </button>
+    );
+  });
 }
 
 let user: UserEvent;
