@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.3] - 2026-12-14
+
 ### Fixed
 
 - The `ClipboardProvider` wrapper has `role="presentation"`, so assistive tech skips it. It only passes clicks from the buttons inside it.
@@ -136,5 +138,6 @@ See the [migration guide](docs/migration.md).
 - CommonJS consumers can `require` the package. The previous build shipped ESM under `main`.
 - Non-`Error` rejections are wrapped in an `Error`.
 
-[unreleased]: https://github.com/helderberto/use-clipboard-api/compare/v2.0.2...HEAD
+[unreleased]: https://github.com/helderberto/use-clipboard-api/compare/v2.0.3...HEAD
+[2.0.3]: https://github.com/helderberto/use-clipboard-api/compare/v2.0.2...v2.0.3
 [1.0.0]: https://github.com/helderberto/use-clipboard-api/releases/tag/v1.0.0
