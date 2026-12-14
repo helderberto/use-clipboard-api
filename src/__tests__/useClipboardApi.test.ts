@@ -351,6 +351,8 @@ describe('useClipboardApi', () => {
     function element(html: string) {
       const template = document.createElement('template');
       template.innerHTML = html;
+      // Builds a detached fixture. Nothing is rendered to query.
+      // eslint-disable-next-line testing-library/no-node-access
       return template.content.firstElementChild;
     }
 

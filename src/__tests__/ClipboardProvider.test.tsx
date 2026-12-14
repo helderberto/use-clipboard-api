@@ -58,7 +58,9 @@ describe('ClipboardProvider', () => {
   it('copies the data-copy value and marks the element', async () => {
     const { click } = renderProvider(
       <>
-        <button data-copy="hello">Copy</button>
+        <button type="button" data-copy="hello">
+          Copy
+        </button>
         <Probe />
       </>,
     );
@@ -74,7 +76,7 @@ describe('ClipboardProvider', () => {
   it('handles clicks on elements nested inside a copy element', async () => {
     const { click } = renderProvider(
       <>
-        <button data-copy="hello">
+        <button type="button" data-copy="hello">
           <span>Copy</span>
         </button>
       </>,
@@ -89,7 +91,7 @@ describe('ClipboardProvider', () => {
   it('ignores clicks outside copy elements', async () => {
     const { click } = renderProvider(
       <>
-        <button>Other</button>
+        <button type="button">Other</button>
       </>,
     );
 
@@ -102,7 +104,9 @@ describe('ClipboardProvider', () => {
     const { click } = renderProvider(
       <>
         <input id="field" defaultValue="from input" />
-        <button data-copy-target="#field">Copy</button>
+        <button type="button" data-copy-target="#field">
+          Copy
+        </button>
       </>,
     );
 
@@ -115,7 +119,9 @@ describe('ClipboardProvider', () => {
     const { click } = renderProvider(
       <>
         <textarea id="area" defaultValue="from textarea" />
-        <button data-copy-target="#area">Copy</button>
+        <button type="button" data-copy-target="#area">
+          Copy
+        </button>
       </>,
     );
 
@@ -128,7 +134,9 @@ describe('ClipboardProvider', () => {
     const { click } = renderProvider(
       <>
         <pre id="snippet">npm i use-clipboard-api</pre>
-        <button data-copy-target="#snippet">Copy</button>
+        <button type="button" data-copy-target="#snippet">
+          Copy
+        </button>
       </>,
     );
 
@@ -144,7 +152,8 @@ describe('ClipboardProvider', () => {
           // Simulates markup React does not render, like CMS HTML.
           // eslint-disable-next-line @eslint-react/dom-no-dangerously-set-innerhtml
           dangerouslySetInnerHTML={{
-            __html: '<pre id="raw">raw code</pre><button data-copy-target="#raw">Copy</button>',
+            __html:
+              '<pre id="raw">raw code</pre><button type="button" data-copy-target="#raw">Copy</button>',
           }}
         />
       </>,
@@ -161,7 +170,7 @@ describe('ClipboardProvider', () => {
         <article id="post">
           <b>hi</b> there
         </article>
-        <button data-copy-target="#post" data-copy-format="html">
+        <button type="button" data-copy-target="#post" data-copy-format="html">
           Copy
         </button>
         <Probe />
@@ -182,7 +191,9 @@ describe('ClipboardProvider', () => {
   it('sets an error when the target is missing', async () => {
     const { click } = renderProvider(
       <>
-        <button data-copy-target="#missing">Copy</button>
+        <button type="button" data-copy-target="#missing">
+          Copy
+        </button>
         <Probe />
       </>,
     );
@@ -196,7 +207,9 @@ describe('ClipboardProvider', () => {
   it('sets an error when the target selector is empty', async () => {
     const { click } = renderProvider(
       <>
-        <button data-copy-target="">Copy</button>
+        <button type="button" data-copy-target="">
+          Copy
+        </button>
         <Probe />
       </>,
     );
@@ -210,7 +223,9 @@ describe('ClipboardProvider', () => {
   it('keeps the error when the target selector is invalid', async () => {
     const { click } = renderProvider(
       <>
-        <button data-copy-target="[">Copy</button>
+        <button type="button" data-copy-target="[">
+          Copy
+        </button>
         <Probe />
       </>,
     );
@@ -224,8 +239,12 @@ describe('ClipboardProvider', () => {
   it('clears the target error on the next copy', async () => {
     const { click } = renderProvider(
       <>
-        <button data-copy-target="#missing">Broken</button>
-        <button data-copy="hello">Copy</button>
+        <button type="button" data-copy-target="#missing">
+          Broken
+        </button>
+        <button type="button" data-copy="hello">
+          Copy
+        </button>
         <Probe />
       </>,
     );
@@ -239,8 +258,12 @@ describe('ClipboardProvider', () => {
   it('moves data-copied to the latest copied element', async () => {
     const { click } = renderProvider(
       <>
-        <button data-copy="same">First</button>
-        <button data-copy="same">Second</button>
+        <button type="button" data-copy="same">
+          First
+        </button>
+        <button type="button" data-copy="same">
+          Second
+        </button>
       </>,
     );
     const first = screen.getByText('First');
@@ -256,8 +279,12 @@ describe('ClipboardProvider', () => {
   it('removes data-copied after a failed copy', async () => {
     const { click } = renderProvider(
       <>
-        <button data-copy="ok">First</button>
-        <button data-copy="fail">Second</button>
+        <button type="button" data-copy="ok">
+          First
+        </button>
+        <button type="button" data-copy="fail">
+          Second
+        </button>
       </>,
     );
     const first = screen.getByText('First');
@@ -275,7 +302,9 @@ describe('ClipboardProvider', () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     const { click } = renderProvider(
       <>
-        <button data-copy="hello">Copy</button>
+        <button type="button" data-copy="hello">
+          Copy
+        </button>
       </>,
       { timeout: 1000 },
     );
@@ -295,8 +324,12 @@ describe('ClipboardProvider', () => {
     writeText.mockReturnValueOnce(slow.promise);
     const { click } = renderProvider(
       <>
-        <button data-copy="first">First</button>
-        <button data-copy="second">Second</button>
+        <button type="button" data-copy="first">
+          First
+        </button>
+        <button type="button" data-copy="second">
+          Second
+        </button>
       </>,
     );
     const first = screen.getByText('First');
@@ -315,7 +348,9 @@ describe('ClipboardProvider', () => {
     const { click } = renderProvider(
       <>
         <ClipboardProvider>
-          <button data-copy="hello">Copy</button>
+          <button type="button" data-copy="hello">
+            Copy
+          </button>
         </ClipboardProvider>
       </>,
     );
