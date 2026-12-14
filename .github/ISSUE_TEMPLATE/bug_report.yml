@@ -1,0 +1,39 @@
+name: Bug report
+description: Something in use-clipboard-api doesn't work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: A minimal component or a link to a sandbox that shows the bug.
+      render: tsx
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: use-clipboard-api version
+      placeholder: 2.0.2
+    validations:
+      required: true
+  - type: input
+    id: react
+    attributes:
+      label: React version
+      placeholder: 19.2.0
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      description: Clipboard support differs per browser, and most APIs need a secure context (HTTPS).
+      placeholder: Safari 18 on macOS 15
