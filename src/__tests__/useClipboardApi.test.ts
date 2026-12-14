@@ -1,5 +1,5 @@
-import { act, renderHook } from '@testing-library/react';
-import { createElement, StrictMode } from 'react';
+import { act, render, renderHook } from '@testing-library/react';
+import { createElement, createRef, Fragment, StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { useClipboardApi } from '..';
 
@@ -348,16 +348,14 @@ describe('useClipboardApi', () => {
   });
 
   describe('copyFrom', () => {
-    function element(html: string) {
-      const template = document.createElement('template');
-      template.innerHTML = html;
-      // Builds a detached fixture. Nothing is rendered to query.
-      // eslint-disable-next-line testing-library/no-node-access
-      return template.content.firstElementChild;
+    function mounted(type: string, props: Record<string, unknown>) {
+      const ref = createRef<HTMLElement>();
+      render(createElement(type, { ...props, ref }));
+      return ref;
     }
 
     it('copies the value of an input', async () => {
-      const ref = { current: element('<input value="from input">') };
+      const ref = mounted('input', { defaultValue: 'from input' });
       const { result } = renderHook(() => useClipboardApi());
 
       let success: boolean | undefined;
@@ -371,7 +369,7 @@ describe('useClipboardApi', () => {
     });
 
     it('copies the value of a textarea', async () => {
-      const ref = { current: element('<textarea>from textarea</textarea>') };
+      const ref = mounted('textarea', { defaultValue: 'from textarea' });
       const { result } = renderHook(() => useClipboardApi());
 
       await act(async () => {
@@ -382,7 +380,9 @@ describe('useClipboardApi', () => {
     });
 
     it('copies the text content of other elements', async () => {
-      const ref = { current: element('<pre><b>npm</b> i</pre>') };
+      const ref = mounted('pre', {
+        children: createElement(Fragment, null, createElement('b', null, 'npm'), ' i'),
+      });
       const { result } = renderHook(() => useClipboardApi());
 
       await act(async () => {
@@ -394,7 +394,9 @@ describe('useClipboardApi', () => {
 
     it('copies HTML and text with format html', async () => {
       vi.stubGlobal('ClipboardItem', FakeClipboardItem);
-      const ref = { current: element('<article><b>hi</b> there</article>') };
+      const ref = mounted('article', {
+        children: createElement(Fragment, null, createElement('b', null, 'hi'), ' there'),
+      });
       const { result } = renderHook(() => useClipboardApi());
 
       await act(async () => {

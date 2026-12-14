@@ -149,11 +149,12 @@ describe('ClipboardProvider', () => {
     const { click } = renderProvider(
       <>
         <div
-          // Simulates markup React does not render, like CMS HTML.
-          // eslint-disable-next-line @eslint-react/dom-no-dangerously-set-innerhtml
-          dangerouslySetInnerHTML={{
-            __html:
-              '<pre id="raw">raw code</pre><button type="button" data-copy-target="#raw">Copy</button>',
+          // Writes markup outside React, the way a CMS embed does.
+          ref={(node) => {
+            if (node) {
+              node.innerHTML =
+                '<pre id="raw">raw code</pre><button type="button" data-copy-target="#raw">Copy</button>';
+            }
           }}
         />
       </>,
