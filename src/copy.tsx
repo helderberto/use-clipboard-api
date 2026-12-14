@@ -1,7 +1,7 @@
 import { cloneElement, isValidElement } from 'react';
 import type { HTMLAttributes, MouseEvent } from 'react';
 import type { CopyComponentProps } from './types';
-import { useClipboardApi } from './useClipboardApi';
+import { useClipboardApi } from './use-clipboard-api';
 
 export function Copy({
   data,

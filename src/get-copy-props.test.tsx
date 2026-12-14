@@ -1,8 +1,8 @@
 import { act, render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { UserEvent } from '@testing-library/user-event';
-import { useClipboardApi } from '..';
-import type { ClipboardData } from '..';
+import { useClipboardApi } from './index';
+import type { ClipboardData } from './index';
 
 const writeText = vi.fn<(text: string) => Promise<void>>();
 const write = vi.fn<(items: ClipboardItem[]) => Promise<void>>();

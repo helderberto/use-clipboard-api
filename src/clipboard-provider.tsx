@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import type { ClipboardData, ClipboardProviderProps, UseClipboardApiResult } from './types';
-import { readElement } from './readElement';
-import { toError, useClipboardApi } from './useClipboardApi';
+import { readElement } from './read-element';
+import { toError, useClipboardApi } from './use-clipboard-api';
 
 const COPY_SELECTOR = '[data-copy], [data-copy-target]';
 const PROVIDER_SELECTOR = '[data-clipboard-provider]';

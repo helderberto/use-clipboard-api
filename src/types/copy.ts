@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import type { ClipboardData, UseClipboardApiOptions } from './useClipboardApi';
+import type { ClipboardData, UseClipboardApiOptions } from './use-clipboard-api';
 
 export interface CopyState {
   copied: boolean;

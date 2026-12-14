@@ -1,5 +1,5 @@
 {
-  "src/ClipboardProvider.tsx": {
+  "src/clipboard-provider.tsx": {
     "curly": {
       "count": 3
     },
@@ -7,17 +7,17 @@
       "count": 1
     }
   },
-  "src/__tests__/ClipboardProvider.test.tsx": {
+  "src/clipboard-provider.test.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "src/__tests__/useClipboardApi.test.ts": {
+  "src/use-clipboard-api.test.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "src/useClipboardApi.ts": {
+  "src/use-clipboard-api.ts": {
     "curly": {
       "count": 1
     }

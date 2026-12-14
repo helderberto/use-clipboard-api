@@ -12,8 +12,8 @@ import type {
   GetCopyProps,
   UseClipboardApiOptions,
   UseClipboardApiResult,
-} from '..';
-import * as api from '..';
+} from './index';
+import * as api from './index';
 
 describe('public API', () => {
   it('exports only the documented values and types', () => {

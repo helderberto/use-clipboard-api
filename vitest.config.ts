@@ -8,7 +8,7 @@ export default mergeConfig(
       coverage: {
         reporter: ['text', 'json', 'html'],
         include: ['src/**/*.{ts,tsx}'],
-        exclude: ['src/__tests__/**'],
+        exclude: ['src/**/*.test.{ts,tsx}'],
         thresholds: {
           100: true,
         },
