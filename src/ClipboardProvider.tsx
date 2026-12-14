@@ -63,8 +63,12 @@ export function ClipboardProvider({ children, timeout }: ClipboardProviderProps)
   return (
     <ClipboardContext.Provider value={value}>
       {/* Delegates clicks from descendant buttons, which handle their own keyboard input. */}
-      {/* eslint-disable-next-line jsx-a11y-x/click-events-have-key-events, jsx-a11y-x/no-static-element-interactions */}
-      <div data-clipboard-provider="" style={{ display: 'contents' }} onClick={handleClick}>
+      <div
+        role="presentation"
+        data-clipboard-provider=""
+        style={{ display: 'contents' }}
+        onClick={handleClick}
+      >
         {children}
       </div>
     </ClipboardContext.Provider>

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The `ClipboardProvider` wrapper has `role="presentation"`, so assistive tech skips it. It only passes clicks from the buttons inside it.
+
 ## [2.0.2](https://github.com/helderberto/use-clipboard-api/compare/v2.0.1...v2.0.2) (2026-10-19)
 
 ### Documentation
