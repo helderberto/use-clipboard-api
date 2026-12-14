@@ -40,4 +40,4 @@ You can delete your branch after the pull request is merged.
 
 ## Releases
 
-[semantic-release](https://github.com/semantic-release/semantic-release) publishes from `main`. It sets the version and updates `CHANGELOG.md` from commit types, so don't edit either by hand.
+A change that ships adds an entry under `## [Unreleased]` in `CHANGELOG.md`. Run `npm run release -- draft`, then edit it. A push to `main` with entries there bumps the version, tags it and publishes to npm through [@helderberto/release](https://www.npmjs.com/package/@helderberto/release).

@@ -43,7 +43,8 @@
     "typecheck": "tsc --noEmit",
     "prepare": "lefthook install",
     "prepublishOnly": "npm run build",
-    "check:package": "publint && attw --pack ."
+    "check:package": "publint && attw --pack .",
+    "release": "release"
   },
   "keywords": [
     "react",
@@ -70,10 +71,9 @@
     "@helderberto/eslint-config": "0.8.0",
     "@helderberto/lefthook-config": "0.1.1",
     "@helderberto/prettier-config": "0.1.1",
+    "@helderberto/release": "0.2.2",
     "@helderberto/tsconfig": "0.2.0",
     "@helderberto/vitest-config": "0.2.0",
-    "@semantic-release/changelog": "6.0.3",
-    "@semantic-release/git": "10.0.1",
     "@swc/core": "1.16.30",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
@@ -84,7 +84,6 @@
     "@types/react-dom": "19.3.0",
     "@vitest/coverage-v8": "5.1.2",
     "@vitest/ui": "5.1.2",
-    "conventional-changelog-conventionalcommits": "9.3.1",
     "eslint": "10.17.0",
     "jsdom": "29.1.1",
     "lefthook": "2.3.1",
@@ -92,106 +91,10 @@
     "publint": "0.3.25",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "semantic-release": "25.0.9",
     "ts-node": "10.9.2",
     "tsup": "9.0.0",
     "typescript": "6.0.2",
     "vitest": "5.1.2"
-  },
-  "release": {
-    "branches": [
-      "main"
-    ],
-    "plugins": [
-      [
-        "@semantic-release/commit-analyzer",
-        {
-          "preset": "conventionalcommits",
-          "releaseRules": [
-            {
-              "type": "docs",
-              "release": "patch"
-            },
-            {
-              "type": "refactor",
-              "release": "patch"
-            },
-            {
-              "type": "perf",
-              "release": "patch"
-            },
-            {
-              "type": "style",
-              "release": "patch"
-            },
-            {
-              "type": "build",
-              "release": "patch"
-            }
-          ]
-        }
-      ],
-      [
-        "@semantic-release/release-notes-generator",
-        {
-          "preset": "conventionalcommits",
-          "presetConfig": {
-            "types": [
-              {
-                "type": "feat",
-                "section": "Features"
-              },
-              {
-                "type": "fix",
-                "section": "Bug Fixes"
-              },
-              {
-                "type": "perf",
-                "section": "Performance Improvements"
-              },
-              {
-                "type": "revert",
-                "section": "Reverts"
-              },
-              {
-                "type": "docs",
-                "section": "Documentation"
-              },
-              {
-                "type": "refactor",
-                "section": "Code Refactoring"
-              },
-              {
-                "type": "style",
-                "section": "Styles"
-              },
-              {
-                "type": "build",
-                "section": "Build System"
-              }
-            ]
-          }
-        }
-      ],
-      [
-        "@semantic-release/changelog",
-        {
-          "changelogTitle": "# Changelog"
-        }
-      ],
-      "@semantic-release/npm",
-      "@semantic-release/github",
-      [
-        "@semantic-release/git",
-        {
-          "assets": [
-            "package.json",
-            "CHANGELOG.md"
-          ],
-          "message": "chore(release): ${nextRelease.version}"
-        }
-      ]
-    ]
   },
   "prettier": "@helderberto/prettier-config"
 }

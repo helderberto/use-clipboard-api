@@ -1,5 +1,12 @@
 # Changelog
 
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
 ## [2.0.2](https://github.com/helderberto/use-clipboard-api/compare/v2.0.1...v2.0.2) (2026-10-19)
 
 ### Documentation
@@ -125,4 +132,5 @@ See the [migration guide](docs/migration.md).
 - CommonJS consumers can `require` the package. The previous build shipped ESM under `main`.
 - Non-`Error` rejections are wrapped in an `Error`.
 
+[unreleased]: https://github.com/helderberto/use-clipboard-api/compare/v2.0.2...HEAD
 [1.0.0]: https://github.com/helderberto/use-clipboard-api/releases/tag/v1.0.0
